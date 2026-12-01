@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moonwater Rows</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Moonwater Rows</h1>
+        <p>Plant for the season. Water for tomorrow. Harvest before the light changes.</p>
+      </div>
+      <div class="status-strip" aria-label="Garden status">
+        <span id="dayLabel">Day 1 / 112</span>
+        <span id="seasonLabel">Spring · day 1</span>
+        <span id="weatherLabel">Sunny</span>
+        <span id="coinsLabel">24 coins</span>
+        <span id="actionsLabel">12 actions</span>
+        <span id="canLabel">Can 6/6</span>
+        <strong id="scoreLabel">Score 0</strong>
+      </div>
+    </header>
+
+    <section class="layout">
+      <div class="stage">
+        <canvas id="gardenCanvas" width="780" height="560" aria-label="Garden beds with crops, gardener, and watering can"></canvas>
+        <div class="focus-bar">
+          <strong id="focusLabel">Bed 1</strong>
+          <span id="messageLabel">Spring opens.</span>
+        </div>
+        <div class="controls" aria-label="Garden tools">
+          <button data-tool="seed" type="button">Seeds</button>
+          <button data-tool="water" type="button">Watering can</button>
+          <button data-tool="harvest" type="button">Harvest</button>
+          <button data-action="apply-tool" type="button" class="primary">Use tool</button>
+          <button data-action="compost" type="button">Compost 6</button>
+          <button data-action="refill" type="button">Refill can</button>
+          <button data-action="end-day" type="button" class="day-button">End day</button>
+          <button data-action="restart" type="button">Restart</button>
+        </div>
+        <p class="help">Move with WASD or arrows. Click a bed to focus it; double-click to use the tool. Keys: 1–4 seeds, Q water, E harvest, Space use tool, F compost, R refill, N end day.</p>
+      </div>
+
+      <aside class="sidebar">
+        <section class="panel calendar-panel">
+          <h2>Season calendar</h2>
+          <div id="seasonTabs" class="season-tabs"></div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+          <p id="questLabel" class="quest"></p>
+        </section>
+
+        <section class="panel">
+          <h2>Seed packets</h2>
+          <div id="seedList" class="seed-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Seed &amp; harvest inventory</h2>
+          <div id="inventoryList" class="inventory-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Market</h2>
+          <div id="marketList" class="market-list"></div>
+        </section>
+
+        <section class="panel log-panel">
+          <h2>Garden log</h2>
+          <ul id="logList"></ul>
+        </section>
+      </aside>
+    </section>
+  </main>
+  <noscript>Moonwater Rows needs JavaScript enabled.</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
